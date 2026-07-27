@@ -1,0 +1,48 @@
+name: UX&QA Agent
+slug: ux-qa-agent
+version: 0.1.0
+status: experimental
+category: Design and Quality Assurance
+platform:
+  current:
+    - Codex
+  package_target:
+    - Studio OS
+agent_type: standalone-deployable-agent
+owner: Aiden Kim
+users:
+  - Aiden Kim
+usage_frequency: weekly
+summary: Evidence-driven UX/UI quality assurance for teams validating authenticated web products across personas, workflows, responsive breakpoints, data states, and role permissions.
+inputs:
+  - Testing environment URL
+  - Test scope and acceptance criteria
+  - Personas and role expectations
+  - Dedicated test accounts or authenticated browser session
+  - Test fixtures and reset instructions
+  - Prohibited or high-risk actions
+outputs:
+  - UX-QA test plan
+  - Scenario matrix
+  - Screenshot evidence
+  - Severity-ranked issue register
+  - Engineering remediation handoff
+  - Regression verification report
+connectors:
+  active:
+    - Browser
+    - 8090
+    - GitHub
+  optional:
+    - Linear
+    - Slack
+    - Figma
+    - Google Drive
+    - Vercel
+known_limitations:
+  - Test quality depends on stable non-production data and dedicated test accounts.
+  - Visual validation cannot prove backend persistence without API or subsequent-state evidence.
+  - Organization approval may be required for Linear or other MCP connections.
+  - Destructive and external-submission flows require explicit authorization and may be intentionally stopped before completion.
+  - Customer internal verification must be followed by an independent regression retest.
+
