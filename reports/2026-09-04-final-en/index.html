@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c5260'/%3E%3Cpath d='M8 21V11h8c5 0 8 2 8 5s-3 5-8 5H8Zm5-4h4c1.3 0 2-.4 2-1s-.7-1-2-1h-4v2Z' fill='white'/%3E%3C/svg%3E">
+  <title>Renacore UX QA — Consolidated Report</title>
+  <style>
+    :root{--ink:#102f36;--muted:#607378;--paper:#f6f4ed;--card:#fff;--line:#dce2df;--teal:#0c5260;--aqua:#8bd8df;--p1:#b42318;--p1bg:#fff0ee;--p2:#a15c00;--p2bg:#fff6e5;--p3:#3367a5;--p3bg:#edf5ff;--pass:#18794e;--shadow:0 14px 40px rgba(16,47,54,.09)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input{font:inherit} a{color:var(--teal)} .shell{max-width:1320px;margin:auto;padding:0 32px 80px}
+    .hero{margin:24px 0 26px;padding:46px;border-radius:28px;color:#fff;background:radial-gradient(circle at 85% 15%,#347d88 0,transparent 32%),linear-gradient(135deg,#092f38,#0d5966);box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#a7e3e7}.hero h1{font-size:clamp(36px,5vw,68px);line-height:1.02;letter-spacing:-.05em;margin:12px 0 18px;max-width:850px}.hero p{font-size:18px;color:#d5e8ea;max-width:780px;margin:0}
+    .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.chip{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);padding:7px 11px;border-radius:999px;font-size:13px}
+    .summary{display:grid;grid-template-columns:1.45fr repeat(3,.55fr);gap:14px;margin-bottom:20px}.metric{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 6px 20px rgba(16,47,54,.04)}.metric strong{font-size:31px;display:block;letter-spacing:-.04em}.metric span{color:var(--muted);font-size:13px}.decision{border-left:6px solid var(--p1)}.decision strong{font-size:22px;color:var(--p1)}
+    .toolbar{position:sticky;top:0;z-index:10;margin:18px 0;padding:13px;background:rgba(246,244,237,.92);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.toolbar-label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;margin-right:4px}.filter{border:1px solid #cfd8d5;background:#fff;color:var(--ink);padding:8px 12px;border-radius:999px;cursor:pointer}.filter.active{background:var(--ink);color:#fff;border-color:var(--ink)}.toolbar .spacer{flex:1}.print{background:var(--teal);color:#fff;border:0;padding:9px 14px;border-radius:10px;cursor:pointer}
+    .section-head{display:flex;justify-content:space-between;align-items:end;margin:38px 0 14px}.section-head h2{font-size:28px;letter-spacing:-.03em;margin:0}.section-head p{color:var(--muted);margin:0}.issues{display:grid;gap:18px}.issue{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 7px 24px rgba(16,47,54,.05)}.issue[hidden]{display:none}.issue-head{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:start;padding:23px 25px;border-bottom:1px solid var(--line)}.sev{font-weight:850;padding:5px 9px;border-radius:8px;font-size:12px}.sev.p1{background:var(--p1bg);color:var(--p1)}.sev.p2{background:var(--p2bg);color:var(--p2)}.sev.p3{background:var(--p3bg);color:var(--p3)}.issue h3{font-size:21px;line-height:1.25;margin:0 0 5px;letter-spacing:-.02em}.impact{margin:0;color:var(--muted)}.status{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--p1)}
+    .issue-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:22px;padding:24px}.evidence{margin:0;position:relative;background:#e7ecea;border-radius:14px;overflow:hidden;min-height:240px;display:grid;place-items:center}.evidence img{display:block;width:100%;height:auto;max-height:570px;object-fit:contain}.evidence.mobile img{width:auto;max-width:100%;max-height:570px}.badge-pin{position:absolute;width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#d92d20;color:#fff;font-weight:900;border:3px solid #fff;box-shadow:0 3px 12px rgba(0,0,0,.28)}.image-actions{position:absolute;right:10px;bottom:10px;display:flex;gap:7px}.image-actions button{border:1px solid rgba(255,255,255,.55);background:rgba(7,34,41,.86);color:#fff;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:12px}.facts{display:grid;align-content:start;gap:15px}.fact-label{font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:4px}.facts p,.facts ol{margin:0}.facts ol{padding-left:20px}.callout{background:#f3f7f6;border-left:4px solid var(--teal);padding:12px 14px;border-radius:0 10px 10px 0}.accept{border-top:1px solid var(--line);padding:0 25px}.accept summary{cursor:pointer;padding:15px 0;font-weight:750}.accept ul{margin-top:0;padding-left:20px;color:#40575c}
+    .matrix-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:18px}.matrix{width:100%;border-collapse:collapse;min-width:830px}.matrix th,.matrix td{padding:12px 13px;text-align:left;border-bottom:1px solid var(--line)}.matrix th{background:#edf2f0;font-size:12px;text-transform:uppercase;letter-spacing:.05em}.bad{color:var(--p1);font-weight:800}.ok{color:var(--pass);font-weight:750}.blocked{color:var(--muted)}
+    .perf{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.bar-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}.bar-card strong{display:block;font-size:22px;color:var(--p1)}.bar-card span{font-size:12px;color:var(--muted)}.bar{height:7px;background:#edf0ef;border-radius:9px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--p1);border-radius:9px}
+    .limits{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}.limits ul{columns:2;gap:35px;margin:0;padding-left:20px}.footer{margin-top:42px;padding:28px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+    dialog{width:min(1180px,94vw);border:0;border-radius:18px;padding:0;background:#0c2329;color:#fff;box-shadow:0 30px 90px rgba(0,0,0,.45)}dialog::backdrop{background:rgba(2,15,18,.82)}.modal-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}.modal-top button{background:#fff;color:#102f36;border:0;border-radius:8px;padding:7px 10px;cursor:pointer}.modal-img{display:block;width:100%;max-height:82vh;object-fit:contain;background:#07191e}
+    .empty{display:none;padding:36px;text-align:center;background:#fff;border-radius:18px;color:var(--muted)}
+    @media(max-width:900px){.summary{grid-template-columns:1fr 1fr}.decision{grid-column:1/-1}.issue-body{grid-template-columns:1fr}.perf{grid-template-columns:1fr 1fr}.hero{padding:34px}.shell{padding:0 18px 60px}.limits ul{columns:1}}
+    @media(max-width:560px){.summary{grid-template-columns:1fr 1fr}.metric{padding:16px}.hero{margin-top:12px;padding:28px 22px}.issue-head{grid-template-columns:auto 1fr}.status{grid-column:2}.issue-body{padding:16px}.section-head{display:block}.section-head p{margin-top:5px}.perf{grid-template-columns:1fr}.toolbar .spacer{display:none}}
+    @media print{body{background:#fff}.shell{max-width:none;padding:0}.hero{box-shadow:none;border-radius:0}.toolbar,.image-actions,.print{display:none!important}.issue{break-inside:avoid;box-shadow:none}.issue-body{grid-template-columns:1.2fr .8fr}.accept{display:none}.section-head{margin-top:26px}}
+  </style>
+</head>
+<body>
+<main class="shell">
+  <header class="hero">
+    <div class="eyebrow">Consolidated evidence report · Rounds 1–2</div>
+    <h1>Renacore Testing Dashboard UX QA</h1>
+    <p>Role-sensitive workflow, responsive behavior, performance, recovery, and AI fallback validation across five authenticated personas.</p>
+    <div class="meta"><span class="chip">Tested 4 Sep 2026</span><span class="chip">5 personas</span><span class="chip">320–1440 px</span><span class="chip">Read-only boundary</span><span class="chip">English evidence</span></div>
+  </header>
+
+  <section class="summary" aria-label="Executive summary">
+    <div class="metric decision"><span>Release recommendation</span><strong>Do not accept</strong><span>Resolve role-policy, performance, and deep-link failures before operational acceptance.</span></div>
+    <div class="metric"><span>P1 findings</span><strong>3</strong><span>Release blocking</span></div>
+    <div class="metric"><span>P2 findings</span><strong>7</strong><span>Major friction</span></div>
+    <div class="metric"><span>P3 findings</span><strong>1</strong><span>Copy clarity</span></div>
+  </section>
+
+  <nav class="toolbar" aria-label="Finding filters">
+    <span class="toolbar-label">Show</span>
+    <button class="filter active" data-filter="all">All 11</button>
+    <button class="filter" data-filter="p1">P1</button>
+    <button class="filter" data-filter="p2">P2</button>
+    <button class="filter" data-filter="p3">P3</button>
+    <button class="filter" data-filter="role">Role-related</button>
+    <button class="filter" data-filter="responsive">Responsive</button>
+    <span class="spacer"></span><button class="print" onclick="window.print()">Print / Save PDF</button>
+  </nav>
+
+  <div class="section-head"><div><div class="eyebrow" style="color:var(--teal)">Prioritized findings</div><h2>What needs to change</h2></div><p>Click any image to inspect the evidence.</p></div>
+  <section class="issues" id="issues">
+
+    <article class="issue" id="RQA-001" data-tags="p1 role">
+      <header class="issue-head"><span class="sev p1">P1</span><div><h3>RQA-001 · Read-only roles receive operational decision controls</h3><p class="impact">Executive Viewer and Operator can see enabled Reprocess, Approve, Reject, and Defer controls on asset detail, although those actions are hidden on Findings.</p></div><span class="status">Reproduced</span></header>
+      <div class="issue-body"><figure class="evidence"><img src="../2026-09-04/evidence/annotated/operator-asset-actions-annotated-en.png" alt="Annotated evidence showing enabled operational controls for the Operator role"><div class="image-actions"><button data-original="../2026-09-04/evidence/operator-asset-actions-visible.png">Original</button><button data-open>Enlarge</button></div></figure><div class="facts"><div><div class="fact-label">Affected</div><p>Executive Viewer, Operator · Asset detail</p></div><div class="callout"><b>User impact:</b> creates a false authorization affordance and may expose operational mutations if backend enforcement is also incomplete.</div><div><div class="fact-label">Reproduce</div><ol><li>Open Findings as Operator.</li><li>Confirm decision actions are absent.</li><li>Open C-101 asset detail.</li><li>Inspect Recommendation Review.</li></ol></div></div></div>
+      <details class="accept"><summary>Acceptance criteria</summary><ul><li>Use one permission policy across Findings, asset detail, and deep links.</li><li>Hide or explain prohibited actions.</li><li>Unauthorized API attempts return 403 without state change.</li></ul></details>
+    </article>
+
+    <article class="issue" id="RQA-002" data-tags="p1 performance">
+      <header class="issue-head"><span class="sev p1">P1</span><div><h3>RQA-002 · Asset detail takes 13.6–26.9 seconds to become usable</h3><p class="impact">The initial 24-hour view transfers 5.93 MB, 12,879 telemetry points, and 50 anomaly records.</p></div><span class="status">Reproduced</span></header>
+      <div class="issue-body"><figure class="evidence"><img src="../2026-09-04/evidence/annotated/asset-loading-annotated-en.png" alt="Annotated evidence showing asset detail still loading after 12 seconds"><div class="image-actions"><button data-original="../2026-09-04/evidence/executive-asset-loading-12s.png">Original</button><button data-open>Enlarge</button></div></figure><div class="facts"><div><div class="fact-label">Affected</div><p>All five personas · Asset detail</p></div><div class="callout"><b>User impact:</b> critical equipment triage appears stalled, and repeated navigation multiplies API and browser cost.</div><div><div class="fact-label">Measured</div><p>p50 14.165s · p75 22.709s · max 26.917s</p></div></div></div>
+      <details class="accept"><summary>Acceptance criteria</summary><ul><li>Critical summary and first chart meet an agreed p75 budget; recommended ≤3 seconds.</li><li>Downsample telemetry and paginate or group anomalies.</li><li>Cancel or deduplicate superseded requests.</li></ul></details>
+    </article>
+
+    <article class="issue" id="RQA-007" data-tags="p1 role navigation">
+      <header class="issue-head"><span class="sev p1">P1</span><div><h3>RQA-007 · Reloading an asset deep link loses the asset view</h3><p class="impact">The URL remains on C-101 while the screen silently returns to the generic Operator home page.</p></div><span class="status">Open</span></header>
+      <div class="issue-body"><figure class="evidence"><img src="../2026-09-04-round-2/evidence/operator-deeplink-reload-stuck-60s.png" alt="Operator home screen displayed while the browser remains on an asset deep link"><span class="badge-pin" style="left:51%;top:25%">1</span><div class="image-actions"><button data-open>Enlarge</button></div></figure><div class="facts"><div class="callout"><b>1 · State mismatch:</b> after 60 seconds, the selected asset is absent and no asset-dashboard request was made.</div><div><div class="fact-label">User impact</div><p>Bookmarks, copied incident links, refresh recovery, and cross-team handoffs are unreliable.</p></div><div><div class="fact-label">Tested as</div><p>Operator · authenticated refresh · 1440×900</p></div></div></div>
+      <details class="accept"><summary>Acceptance criteria</summary><ul><li>Refresh, pasted URL, new tab, and history navigation restore the selected asset.</li><li>URL and rendered surface never disagree.</li><li>Restoration failures show a specific recovery path.</li></ul></details>
+    </article>
+
+    <article class="issue" id="RQA-003" data-tags="p2 consistency">
+      <header class="issue-head"><span class="sev p2">P2</span><div><h3>RQA-003 · Work-order counts contradict the empty state</h3><p class="impact">All counts are zero, but the page states that an approved decision is awaiting maintenance-system configuration.</p></div><span class="status">Open</span></header>
+      <div class="issue-body"><figure class="evidence"><img src="../2026-09-04/evidence/annotated/workflows-contradiction-annotated-en.png" alt="Annotated evidence of contradictory work-order counts and empty-state copy"><div class="image-actions"><button data-original="../2026-09-04/evidence/admin-workflows.png">Original</button><button data-open>Enlarge</button></div></figure><div class="facts"><div class="callout"><b>User impact:</b> users cannot tell whether work exists, whether handoff failed, or who must act next.</div><div><div class="fact-label">Affected</div><p>All personas · Workflows</p></div></div></div>
+      <details class="accept"><summary>Acceptance criteria</summary><ul><li>Derive totals, rows, and empty-state copy from one lifecycle model.</li><li>Represent approved-but-not-submitted work under a named state.</li><li>Name the next responsible actor and action.</li></ul></details>
+    </article>
+
+    <article class="issue" id="RQA-004" data-tags="p2 consistency">
+      <header class="issue-head"><span class="sev p2">P2</span><div><h3>RQA-004 · An expired intervention window still appears actionable</h3><p class="impact">A window ending 1 Sep remains open on 4 Sep without overdue treatment or action guidance.</p></div><span class="status">Open</span></header>
+      <div class="issue-body"><figure class="evidence"><img src="../2026-09-04/evidence/annotated/findings-expired-annotated-en.png" alt="Annotated evidence showing an expired recommendation window"><div class="image-actions"><button data-original="../2026-09-04/evidence/admin-findings.png">Original</button><button data-open>Enlarge</button></div></figure><div class="facts"><div class="callout"><b>User impact:</b> decision-makers may treat stale timing as a current operational window.</div><div><div class="fact-label">Affected</div><p>All personas · Findings and asset detail</p></div></div></div>
+      <details class="accept"><summary>Acceptance criteria</summary><ul><li>Label past windows Overdue or Expired with elapsed time.</li><li>Explain whether decisions remain valid after expiry.</li><li>Keep active-state fixtures temporally coherent.</li></ul></details>
+    </article>
+
+    <article class="issue" id="RQA-005" data-tags="p2 content">
+      <header class="issue-head"><span class="sev p2">P2</span><div><h3>RQA-005 · Diagnostic detail is not decision-scalable</h3><p class="impact">Fifty repetitive anomalies, raw identifiers, internal model prose, and excessive precision bury the recommendation.</p></div><span class="status">Open</span></header>
+      <div class="issue-body"><figure class="evidence"><img src="../2026-09-04/evidence/annotated/asset-detail-annotated-en.png" alt="Annotated asset detail showing dense diagnostics and unclear confidence"><div class="image-actions"><button data-original="../2026-09-04/evidence/admin-asset-detail.png">Original</button><button data-open>Enlarge</button></div></figure><div class="facts"><div class="callout"><b>User impact:</b> operators must scan implementation detail before reaching the latest meaningful risk and action.</div><div><div class="fact-label">Affected</div><p>All personas · Asset detail</p></div></div></div>
+      <details class="accept"><summary>Acceptance criteria</summary><ul><li>Group repeated anomalies into episodes with drill-down.</li><li>Replace raw identifiers with user-facing labels.</li><li>Keep recommendation, confidence, trend, and latest change above history.</li></ul></details>
+    </article>
+
+    <article class="issue" id="RQA-008" data-tags="p2 recovery">
+      <header class="issue-head"><span class="sev p2">P2</span><div><h3>RQA-008 · Error recovery exposes API jargon and takes ~30 seconds</h3><p class="impact">The primary error says “Dashboard API request failed with status 500,” and Retry recovered in 29.971 seconds.</p></div><span class="status">Open</span></header>
+      <div class="issue-body"><figure class="evidence"><img src="../2026-09-04-round-2/evidence/engineer-simulated-asset-500.png" alt="Asset error page exposing HTTP status 500 in primary copy"><span class="badge-pin" style="left:54%;top:18%">1</span><div class="image-actions"><button data-open>Enlarge</button></div></figure><div class="facts"><div class="callout"><b>1 · Technical copy:</b> the message describes the implementation failure rather than the blocked user task and recovery expectations.</div><div><div class="fact-label">Scope</div><p>Engineer · browser-simulated 500; no service mutation</p></div></div></div>
+      <details class="accept"><summary>Acceptance criteria</summary><ul><li>Explain the affected task and useful next action in plain language.</li><li>Move diagnostic codes into expandable details.</li><li>Retry meets the same performance budget and prevents duplicate requests.</li></ul></details>
+    </article>
+
+    <article class="issue" id="RQA-009" data-tags="p2 responsive">
+      <header class="issue-head"><span class="sev p2">P2</span><div><h3>RQA-009 · The Findings table collapses at tablet width</h3><p class="impact">Asset identity and recommendation disappear, labels wrap vertically, and the Actions heading is clipped.</p></div><span class="status">Open</span></header>
+      <div class="issue-body"><figure class="evidence mobile"><img src="../2026-09-04-round-2/evidence/admin-findings-tablet-768x1024.png" alt="Findings table compressed into unreadable columns at 768 pixels"><span class="badge-pin" style="left:43%;top:69%">1</span><span class="badge-pin" style="left:89%;top:55%">2</span><div class="image-actions"><button data-open>Enlarge</button></div></figure><div class="facts"><div class="callout"><b>1 · Lost context:</b> the asset and recommendation columns no longer communicate the decision.<br><b>2 · Clipped controls:</b> the action area is truncated.</div><div><div class="fact-label">Viewport</div><p>768×1024 · Admin</p></div></div></div>
+      <details class="accept"><summary>Acceptance criteria</summary><ul><li>Switch to cards or detail disclosure before table columns become unreadable.</li><li>Retain asset, recommendation, priority, timing, confidence, and action meaning.</li><li>Prevent fixed controls from covering review content.</li></ul></details>
+    </article>
+
+    <article class="issue" id="RQA-010" data-tags="p2 responsive accessibility">
+      <header class="issue-head"><span class="sev p2">P2</span><div><h3>RQA-010 · Mobile touch targets are undersized</h3><p class="impact">Navigation, notifications, reasoning, and decision controls measure 36×36 px; the asset link is only 24 px high.</p></div><span class="status">Open</span></header>
+      <div class="issue-body"><figure class="evidence mobile"><img src="../2026-09-04-round-2/evidence/admin-findings-mobile-row-320x568.png" alt="Mobile recommendation card with small controls and a fixed assistant button covering content"><span class="badge-pin" style="left:86%;top:53%">1</span><span class="badge-pin" style="left:73%;top:88%">2</span><div class="image-actions"><button data-open>Enlarge</button></div></figure><div class="facts"><div class="callout"><b>1 · Small target:</b> the row affordance is difficult to operate accurately.<br><b>2 · Obstruction:</b> the fixed Ask Renacore button covers recommendation content during review.</div><div><div class="fact-label">Viewport</div><p>320×568 · Admin</p></div></div></div>
+      <details class="accept"><summary>Acceptance criteria</summary><ul><li>Provide at least a 44×44 px target or equivalent spacing.</li><li>Maintain accessible names and sufficient separation.</li><li>Keep fixed controls clear of content and actions.</li></ul></details>
+    </article>
+
+    <article class="issue" id="RQA-011" data-tags="p2 ai content">
+      <header class="issue-head"><span class="sev p2">P2</span><div><h3>RQA-011 · AI-disabled fallback exposes internal state</h3><p class="impact">Raw policy codes, malformed metadata, an unexplained 0% confidence, and a missing “assembled context” appear in the user response.</p></div><span class="status">Open</span></header>
+      <div class="issue-body"><figure class="evidence"><img src="../2026-09-04-round-2/evidence/maintenance-ai-disabled-fallback.png" alt="AI-disabled response exposing internal policy code and malformed metadata"><span class="badge-pin" style="left:73%;top:30%">1</span><span class="badge-pin" style="left:63%;top:36%">2</span><div class="image-actions"><button data-open>Enlarge</button></div></figure><div class="facts"><div class="callout"><b>1 · Internal code:</b> tenant_generation_disabled is presented as user copy.<br><b>2 · Broken metadata:</b> “unbound vunbound,” a raw audit ID, and undefined confidence meaning reduce trust.</div><div><div class="fact-label">Affected</div><p>Maintenance Manager · Ask Renacore</p></div></div></div>
+      <details class="accept"><summary>Acceptance criteria</summary><ul><li>Explain disabled capability and administrator action in plain language.</li><li>Hide raw policy and audit identifiers behind diagnostics.</li><li>Display the promised context or remove the instruction.</li><li>Define or omit confidence when no answer exists.</li></ul></details>
+    </article>
+
+    <article class="issue" id="RQA-006" data-tags="p3 content">
+      <header class="issue-head"><span class="sev p3">P3</span><div><h3>RQA-006 · Overview exposes backend vocabulary</h3><p class="impact">Labels such as “not_evaluated,” “API Server,” and “API-returned tenant scope” replace useful operational language.</p></div><span class="status">Open</span></header>
+      <div class="issue-body"><figure class="evidence"><img src="../2026-09-04/evidence/annotated/overview-annotated-en.png" alt="Annotated overview highlighting backend vocabulary"><div class="image-actions"><button data-original="../2026-09-04/evidence/admin-overview-desktop.png">Original</button><button data-open>Enlarge</button></div></figure><div class="facts"><div class="callout"><b>User impact:</b> business users see implementation state without a reason or next step.</div><div><div class="fact-label">Affected</div><p>All personas · Overview</p></div></div></div>
+      <details class="accept"><summary>Acceptance criteria</summary><ul><li>Render a human-readable status with reason and next update.</li><li>Replace backend implementation wording with task-oriented copy.</li></ul></details>
+    </article>
+  </section>
+  <div class="empty" id="empty">No findings match this filter.</div>
+
+  <div class="section-head"><div><div class="eyebrow" style="color:var(--teal)">Observed UI policy</div><h2>Persona permission matrix</h2></div><p>Visible UI is evidence; backend enforcement remains unverified.</p></div>
+  <div class="matrix-wrap"><table class="matrix"><thead><tr><th>Capability</th><th>Admin</th><th>Engineer</th><th>Executive Viewer</th><th>Maintenance</th><th>Operator</th></tr></thead><tbody>
+    <tr><td>Decision actions · Findings</td><td class="ok">Visible</td><td class="ok">Visible</td><td>Hidden</td><td class="ok">Visible</td><td>Hidden</td></tr>
+    <tr><td>Decision actions · Asset detail</td><td class="ok">Visible</td><td class="ok">Visible</td><td class="bad">Visible · inconsistent</td><td class="ok">Visible</td><td class="bad">Visible · inconsistent</td></tr>
+    <tr><td>Reprocess · Asset detail</td><td class="ok">Visible</td><td class="ok">Visible</td><td class="bad">Visible · inconsistent</td><td class="ok">Visible</td><td class="bad">Visible · inconsistent</td></tr>
+    <tr><td>Mutation/API enforcement</td><td class="blocked">Blocked</td><td class="blocked">Blocked</td><td class="blocked">Blocked</td><td class="blocked">Blocked</td><td class="blocked">Blocked</td></tr>
+  </tbody></table></div>
+
+  <div class="section-head"><div><div class="eyebrow" style="color:var(--teal)">Performance</div><h2>Time to usable asset detail</h2></div><p>Recommended audit budget: p75 ≤3 seconds.</p></div>
+  <section class="perf" aria-label="Performance by persona">
+    <div class="bar-card"><span>Admin</span><strong>22.709s</strong><div class="bar"><i style="width:84%"></i></div></div>
+    <div class="bar-card"><span>Engineer</span><strong>26.917s</strong><div class="bar"><i style="width:100%"></i></div></div>
+    <div class="bar-card"><span>Executive</span><strong>13.632s</strong><div class="bar"><i style="width:51%"></i></div></div>
+    <div class="bar-card"><span>Maintenance</span><strong>13.647s</strong><div class="bar"><i style="width:51%"></i></div></div>
+    <div class="bar-card"><span>Operator</span><strong>14.165s</strong><div class="bar"><i style="width:53%"></i></div></div>
+  </section>
+
+  <div class="section-head"><div><div class="eyebrow" style="color:var(--teal)">Scope control</div><h2>Limitations and retest inputs</h2></div></div>
+  <section class="limits"><ul><li>No immutable build identifier was exposed.</li><li>No authoritative role/capability contract was supplied.</li><li>No resettable mutation fixture was provided.</li><li>Backend authorization and persistence remain untested.</li><li>No named empty, partial, stale, or scale fixtures were supplied.</li><li>Accessibility was a targeted inspection, not a full assistive-technology audit.</li><li>An AI-enabled tenant is required for grounded-response evaluation.</li><li>Each fix requires independent retest on a named QA build.</li></ul></section>
+
+  <footer class="footer">Original screenshots remain unchanged. English annotated images are explanatory derivatives. Credentials, tokens, cookies, and OAuth parameters are excluded. Operational mutations were not executed.</footer>
+</main>
+
+<dialog id="viewer"><div class="modal-top"><span id="viewerTitle">Evidence</span><button id="closeViewer">Close</button></div><img class="modal-img" id="viewerImage" alt="Expanded UX QA evidence"></dialog>
+<script>
+  const cards=[...document.querySelectorAll('.issue')], filters=[...document.querySelectorAll('.filter')], empty=document.getElementById('empty');
+  filters.forEach(button=>button.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));button.classList.add('active');const value=button.dataset.filter;let shown=0;cards.forEach(card=>{const yes=value==='all'||card.dataset.tags.split(' ').includes(value);card.hidden=!yes;if(yes)shown++});empty.style.display=shown?'none':'block'}));
+  const dialog=document.getElementById('viewer'), modalImage=document.getElementById('viewerImage'), modalTitle=document.getElementById('viewerTitle');
+  function show(src,title){modalImage.src=src;modalTitle.textContent=title||'Evidence';dialog.showModal()}
+  document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>{const card=button.closest('.issue'),img=button.closest('.evidence').querySelector('img');show(img.src,card.querySelector('h3').textContent)}));
+  document.querySelectorAll('[data-original]').forEach(button=>button.addEventListener('click',()=>{const card=button.closest('.issue');show(button.dataset.original,card.querySelector('h3').textContent+' · Original')}));
+  document.querySelectorAll('.evidence img').forEach(img=>{img.style.cursor='zoom-in';img.addEventListener('click',()=>show(img.src,img.closest('.issue').querySelector('h3').textContent))});
+  document.getElementById('closeViewer').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+</script>
+</body>
+</html>
