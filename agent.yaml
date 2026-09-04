@@ -1,6 +1,6 @@
 name: UX&QA Agent
 slug: ux-qa-agent
-version: 0.1.0
+version: 0.2.0
 status: experimental
 category: Design and Quality Assurance
 platform:
@@ -28,6 +28,9 @@ outputs:
   - Severity-ranked issue register
   - Engineering remediation handoff
   - Regression verification report
+  - Persona-permission matrix
+  - Performance and payload measurements
+  - Bilingual annotated evidence index
 connectors:
   active:
     - Browser
@@ -45,4 +48,3 @@ known_limitations:
   - Organization approval may be required for Linear or other MCP connections.
   - Destructive and external-submission flows require explicit authorization and may be intentionally stopped before completion.
   - Customer internal verification must be followed by an independent regression retest.
-

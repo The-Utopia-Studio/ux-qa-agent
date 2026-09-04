@@ -12,7 +12,10 @@ The agent turns a product URL, test accounts, personas, scope, and acceptance cr
 - severity-ranked findings;
 - remediation handoffs for the product owner;
 - regression results with Verified, Reopened, and Blocked decisions;
-- an optional report dashboard or Markdown/PDF report.
+- an optional report dashboard or Markdown/PDF report;
+- persona-permission matrices with UI and API expectations;
+- performance and payload measurements tied to user-visible waits;
+- bilingual annotated evidence while preserving original screenshots.
 
 ## Intended users
 
@@ -83,10 +86,12 @@ See [docs/connectors.md](docs/connectors.md).
 
 ## Package contents
 
+- [SKILL.md](SKILL.md): Codex skill entrypoint and module router
 - [AGENT.md](AGENT.md): reusable agent instructions
 - [agent.yaml](agent.yaml): registry metadata
 - [workflows/ux-qa-round.md](workflows/ux-qa-round.md): execution workflow
+- [references](references): permission, data-state, performance, integrity, AI, and evidence modules
+- [scripts/summarize_asset_payload.py](scripts/summarize_asset_payload.py): deterministic asset payload summary
 - [templates/finding.md](templates/finding.md): finding format
 - [templates/remediation-handoff.md](templates/remediation-handoff.md): customer engineering handoff
 - [docs/connectors.md](docs/connectors.md): connector status and requirements
-

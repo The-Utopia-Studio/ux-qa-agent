@@ -1,0 +1,4 @@
+interface:
+  display_name: "UX & QA Agent"
+  short_description: "Evidence-driven multi-persona web product QA"
+  default_prompt: "Use $ux-qa-agent to run an evidence-driven UX-QA round on this approved testing environment, state the mutation boundary, and produce a severity-ranked report with reproducible evidence."
